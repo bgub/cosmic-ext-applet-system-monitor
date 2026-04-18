@@ -161,13 +161,13 @@ impl SystemMonitorApplet {
 
         #[allow(clippy::cast_precision_loss)]
         if self.is_horizontal() {
-            let height = bounds_height.get() as f32 - padding.vertical();
+            let height = bounds_height.get() as f32 - padding.y();
             Size {
                 width: height * aspect_ratio,
                 height,
             }
         } else {
-            let width = bounds_width.get() as f32 - padding.horizontal();
+            let width = bounds_width.get() as f32 - padding.x();
             Size {
                 width,
                 height: width * aspect_ratio,
@@ -178,7 +178,25 @@ impl SystemMonitorApplet {
     pub fn padding(&self) -> Padding {
         match self.config.layout.padding {
             PaddingOption::Suggested => {
-                Into::<[u16; 2]>::into(self.core.applet.suggested_padding(false)).into()
+                // suggested_padding returns (major_axis, minor_axis)
+                // For horizontal panel: major=horizontal, minor=vertical
+                // For vertical panel: major=vertical, minor=horizontal
+                let (major, minor) = self.core.applet.suggested_padding(false);
+                if self.is_horizontal() {
+                    Padding {
+                        top: f32::from(minor),
+                        bottom: f32::from(minor),
+                        left: f32::from(major),
+                        right: f32::from(major),
+                    }
+                } else {
+                    Padding {
+                        top: f32::from(major),
+                        bottom: f32::from(major),
+                        left: f32::from(minor),
+                        right: f32::from(minor),
+                    }
+                }
             }
             PaddingOption::Custom(p) => p.into(),
         }

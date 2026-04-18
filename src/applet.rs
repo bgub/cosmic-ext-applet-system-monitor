@@ -245,7 +245,7 @@ impl Application for SystemMonitorApplet {
         Subscription::batch(subs)
     }
 
-    fn style(&self) -> Option<cosmic::iced_runtime::Appearance> {
+    fn style(&self) -> Option<cosmic::iced::theme::Style> {
         Some(cosmic::applet::style())
     }
 }
