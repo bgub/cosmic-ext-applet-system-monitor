@@ -53,10 +53,6 @@ libxkbcommon = "*"
 lto = true
 strip = true
 
-[features]
-default = ["wgpu"]
-wgpu = ["libcosmic/wgpu"]
-
 [dependencies]
 i18n-embed-fl = "0.10.0"
 nvml-wrapper = "0.11.0"
